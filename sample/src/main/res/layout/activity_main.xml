@@ -1,67 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        tools:context="com.jcminarro.roundkornerlayouts.MainActivity">
+    <androidx.appcompat.widget.Toolbar
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        app:title="@string/app_name"
+        app:titleTextColor="@android:color/white" />
 
-        <com.jcminarro.roundkornerlayout.RoundKornerFrameLayout
-            android:layout_width="wrap_content"
-            android:layout_margin="8dp"
-            android:layout_height="wrap_content"
-            app:corner_radius="16dp">
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:scaleType="centerInside"
-                android:adjustViewBounds="true"
-                android:src="@drawable/cobra"
-                />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom"
-                android:background="@android:color/holo_red_light"
-                android:padding="8dp"
-                android:text="Cobra"
-                android:gravity="center"
-                android:textColor="@android:color/white"
-                />
-        </com.jcminarro.roundkornerlayout.RoundKornerFrameLayout>
-
-        <com.jcminarro.roundkornerlayout.RoundKornerFrameLayout
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="8dp"
-            app:corner_radius="16dp">
+            android:orientation="vertical"
+            tools:context="com.jcminarro.roundkornerlayouts.MainActivity">
 
-            <ImageView
-                android:layout_width="match_parent"
+            <com.jcminarro.roundkornerlayout.RoundKornerFrameLayout
+                android:layout_width="wrap_content"
+                android:layout_margin="8dp"
                 android:layout_height="wrap_content"
-                android:scaleType="centerInside"
-                android:adjustViewBounds="true"
-                android:src="@drawable/cape_coral"
-                />
+                app:corner_radius="16dp">
 
-            <TextView
-                android:layout_width="match_parent"
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scaleType="centerInside"
+                    android:adjustViewBounds="true"
+                    android:src="@drawable/cobra"
+                    />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:background="@android:color/holo_red_light"
+                    android:padding="8dp"
+                    android:text="Cobra"
+                    android:gravity="center"
+                    android:textColor="@android:color/white"
+                    />
+            </com.jcminarro.roundkornerlayout.RoundKornerFrameLayout>
+
+            <com.jcminarro.roundkornerlayout.RoundKornerFrameLayout
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="bottom"
-                android:background="@android:color/holo_red_light"
-                android:padding="8dp"
-                android:text="Cape Coral"
-                android:gravity="center"
-                android:textColor="@android:color/white"
-                />
-        </com.jcminarro.roundkornerlayout.RoundKornerFrameLayout>
-    </LinearLayout>
-</ScrollView>
+                android:layout_margin="8dp"
+                app:corner_radius="16dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scaleType="centerInside"
+                    android:adjustViewBounds="true"
+                    android:src="@drawable/cape_coral"
+                    />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:background="@android:color/holo_red_light"
+                    android:padding="8dp"
+                    android:text="Cape Coral"
+                    android:gravity="center"
+                    android:textColor="@android:color/white"
+                    />
+            </com.jcminarro.roundkornerlayout.RoundKornerFrameLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

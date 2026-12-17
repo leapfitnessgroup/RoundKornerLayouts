@@ -1,4 +1,4 @@
-Round Korner Layouts [ ![Download](https://api.bintray.com/packages/jcminarro/maven/RoundKornerLayouts/images/download.svg) ](https://bintray.com/jcminarro/maven/RoundKornerLayouts/_latestVersion)
+Round Korner Layouts
 ===============
 
 Round Korner Layouts is an Android library create to build a layout with the round corners
@@ -54,26 +54,25 @@ To use Round Korner Layouts library and get your new UI working you only have to
 ```
 
 
-Import RoundKornerLayouts dependency
---------------------------------
+Build from source
+-----------------
 
-Declare it into your pom.xml
+Use JDK 21 to match CI (minimum JDK 17), Android SDK Platform 36 and Build Tools 36.0.0.
+The Gradle 9.4.1 wrapper runs Android Gradle Plugin 9.2.1 with built-in Kotlin 2.2.10.
+Both modules compile against API 36 and support API 15 and above.
+The sample targets API 36. The library uses API 36 for lint and instrumented tests.
 
-```xml
-<dependency>
-  <groupId>com.jcminarro</groupId>
-  <artifactId>RoundKornerLayouts</artifactId>
-  <version>0.4.0</version>
-  <type>pom</type>
-</dependency>
+```sh
+./gradlew assembleDebug lintDebug
+./gradlew :roundkornerlayout:publishToMavenLocal
 ```
 
-
-Or into your build.gradle
+To use the locally published library, add `mavenLocal()` to your dependency
+repositories and declare the dependency in your module:
 
 ```groovy
 dependencies {
-    compile 'com.jcminarro:RoundKornerLayouts:0.4.0'
+    implementation 'com.jcminarro:RoundKornerLayouts:0.4.0'
 }
 ```
 

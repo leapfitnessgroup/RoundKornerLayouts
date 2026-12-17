@@ -1,20 +1,16 @@
 defaults: &defaults
   working_directory: ~/code
   docker:
-    - image: circleci/android:api-28
+    - image: cimg/android:2025.10.1
   environment:
     TZ: Europe/Madrid
-    JVM_OPTS: -Xmx3200m
+    JAVA_HOME: /usr/lib/jvm/java-21-openjdk-amd64
     GRADLE_OPTS: '-Dorg.gradle.daemon=false'
-    _JAVA_OPTIONS: "-Xms256m -Xmx1280m -XX:MaxPermSize=350m"
 
 configure_gradle: &configure_gradle
-  name: Configure Gradle Properties
-  command: |
-    mkdir -p ~/.gradle
-    touch ~/.gradle/gradle.properties
-    echo "org.gradle.daemon=false" > ~/.gradle/gradle.properties
-    echo "org.gradle.jvmargs=-Xmx1536m -XX:MaxPermSize=512m -XX:+HeapDumpOnOutOfMemoryError" >> ~/.gradle/gradle.properties
+  name: Install Android SDK packages
+  command: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
 download_gradle_dependencies: &download_gradle_dependencies
   name: Download dependencies
   command: ./gradlew dependencies :roundkornerlayout:dependencies sample:dependencies
@@ -37,7 +33,7 @@ jobs:
       - save_cache: *save_cache
       - run:
           name: Build RoundKornerLayout lib
-          command: ./gradlew roundkornerlayout:assemble --stacktrace -PdisablePreDex
+          command: ./gradlew roundkornerlayout:assemble --stacktrace
       - store_artifacts:
           path: roundkornerlayout/build/outputs/
           destination: artifacts
@@ -59,7 +55,7 @@ jobs:
           at: .
       - run:
           name: Build RoundKornerLayout sample
-          command: ./gradlew sample:assemble --stacktrace -PdisablePreDex
+          command: ./gradlew sample:assemble --stacktrace
       - store_artifacts:
           path: sample/build/outputs/apk/
           destination: apks
